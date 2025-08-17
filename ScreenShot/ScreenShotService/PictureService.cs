@@ -23,7 +23,7 @@ namespace ScreenShot.ScreenShotService
 
                 using (var graphics = Graphics.FromImage(bitmap))
                 {
-                    graphics.CopyFromScreen(0, 0, 0, 0, bitmap.Size);
+                    graphics.CopyFromScreen(1000, 900, 0, 0, bitmap.Size);
                 }
                 return bitmap;
             }
@@ -33,5 +33,24 @@ namespace ScreenShot.ScreenShotService
                 return null;
             }
         }
+
+        public Bitmap GetScreenShot(Rectangle region)
+        {
+            try
+            {
+                var bitmap = new Bitmap(region.Width, region.Height);
+                using (var graphics = Graphics.FromImage(bitmap))
+                {
+                    graphics.CopyFromScreen(region.X, region.Y, 0, 0, region.Size);
+                }
+                return bitmap;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error taking screenshot of region {region}: {ex.Message}");
+                return null;
+            }
+        }
+
     }
 }

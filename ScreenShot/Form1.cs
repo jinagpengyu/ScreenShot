@@ -14,10 +14,11 @@ namespace ScreenShot
         private void GetScreenShotBtn_Click(object sender, EventArgs e)
         {
             Console.WriteLine("Taking screenshot...");
-            using(Bitmap bitmap = _pictureService.GetScreenShot())
+            var region = new Rectangle(100, 150, 400, 300);
+            using (Bitmap bitmap = _pictureService.GetScreenShot(region))
             {
                 Clipboard.SetImage(bitmap);
-                MessageBox.Show("Screenshot taken and copied to clipboard.");
+                MessageBox.Show("截图已经放入到了剪贴板中，可以直接复制到任何地方");
             }
         }
     }
