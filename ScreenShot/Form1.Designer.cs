@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            GetScreenShotBtn = new Button();
+            SuspendLayout();
+            // 
+            // GetScreenShotBtn
+            // 
+            GetScreenShotBtn.Location = new Point(50, 51);
+            GetScreenShotBtn.Name = "GetScreenShotBtn";
+            GetScreenShotBtn.Size = new Size(145, 34);
+            GetScreenShotBtn.TabIndex = 0;
+            GetScreenShotBtn.Text = "获取屏幕截图";
+            GetScreenShotBtn.UseVisualStyleBackColor = true;
+            GetScreenShotBtn.Click += GetScreenShotBtn_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(11F, 24F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(GetScreenShotBtn);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button GetScreenShotBtn;
     }
 }

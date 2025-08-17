@@ -1,3 +1,6 @@
+using System.ComponentModel.Design;
+using Microsoft.Extensions.DependencyInjection;
+using ScreenShot.ScreenShotService;
 namespace ScreenShot
 {
     internal static class Program
@@ -8,10 +11,21 @@ namespace ScreenShot
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            var services = new ServiceCollection();
+            ServicesConfiguration(services);
+
+            // Fix: Use the correct extension method for building the service provider
+            var serviceProvider = services.BuildServiceProvider();
+
+            Application.Run(serviceProvider.GetRequiredService<Form1>());
+        }
+
+        public static void ServicesConfiguration(IServiceCollection services)
+        {
+            services.AddSingleton<Form1>();
+            services.AddTransient<PictureService>();
         }
     }
 }
