@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             GetScreenShotBtn = new Button();
+            GetScreenShotPlusButton = new Button();
             SuspendLayout();
             // 
             // GetScreenShotBtn
@@ -41,11 +42,22 @@
             GetScreenShotBtn.UseVisualStyleBackColor = true;
             GetScreenShotBtn.Click += GetScreenShotBtn_Click;
             // 
+            // GetScreenShotPlusButton
+            // 
+            GetScreenShotPlusButton.Location = new Point(50, 121);
+            GetScreenShotPlusButton.Name = "GetScreenShotPlusButton";
+            GetScreenShotPlusButton.Size = new Size(145, 38);
+            GetScreenShotPlusButton.TabIndex = 1;
+            GetScreenShotPlusButton.Text = "获取截图高级版";
+            GetScreenShotPlusButton.UseVisualStyleBackColor = true;
+            GetScreenShotPlusButton.Click += GetScreenShotPlusButton_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(GetScreenShotPlusButton);
             Controls.Add(GetScreenShotBtn);
             Name = "Form1";
             Text = "Form1";
@@ -55,5 +67,6 @@
         #endregion
 
         private Button GetScreenShotBtn;
+        private Button GetScreenShotPlusButton;
     }
 }

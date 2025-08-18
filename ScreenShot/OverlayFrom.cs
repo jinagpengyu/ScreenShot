@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ScreenShot
+{
+    public partial class OverlayFrom : Form
+    {
+        private Point _startPoint;
+        private Point _endPoint;
+        private Rectangle _selectedRectangle;
+        private readonly Bitmap _backgroundBitmap;
+        public Rectangle SelectedRectangle => _selectedRectangle;
+
+        public OverlayFrom(Bitmap background)
+        {
+            InitializeComponent();
+            this.FormBorderStyle = FormBorderStyle.None;// 无边框模式
+            this.WindowState = FormWindowState.Maximized; // 最大化窗口
+            this.TopLevel = true;
+            this.DoubleBuffered = true;
+            _backgroundBitmap = background ?? throw new ArgumentNullException(nameof(background));
+            this.BackgroundImage = _backgroundBitmap;
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            _startPoint = e.Location;
+            //MessageBox.Show($"Mouse Down at: {_startPoint}");
+        }
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (e.Button == MouseButtons.Left)
+            {
+                _endPoint = e.Location;
+                int x = Math.Min(_startPoint.X, _endPoint.X);
+                int y = Math.Min(_startPoint.Y, _endPoint.Y);
+                int width = Math.Abs(_startPoint.X - _endPoint.X);
+                int height = Math.Abs(_startPoint.Y - _endPoint.Y);
+                _selectedRectangle = new Rectangle(x, y, width, height);
+                //this.Invalidate(); // 触发重绘
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            _endPoint = e.Location;
+            MessageBox.Show($"Mouse Down at: {_startPoint}\nMouse Up at: {_endPoint}");
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+        
+        
+    }
+}

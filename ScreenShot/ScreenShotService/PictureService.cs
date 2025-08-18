@@ -23,7 +23,7 @@ namespace ScreenShot.ScreenShotService
 
                 using (var graphics = Graphics.FromImage(bitmap))
                 {
-                    graphics.CopyFromScreen(1000, 900, 0, 0, bitmap.Size);
+                    graphics.CopyFromScreen(0, 0, 0, 0, bitmap.Size);
                 }
                 return bitmap;
             }
