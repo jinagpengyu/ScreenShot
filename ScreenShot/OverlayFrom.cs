@@ -46,7 +46,7 @@ namespace ScreenShot
                 int width = Math.Abs(_startPoint.X - _endPoint.X);
                 int height = Math.Abs(_startPoint.Y - _endPoint.Y);
                 _selectedRectangle = new Rectangle(x, y, width, height);
-                //this.Invalidate(); // 触发重绘
+                this.Invalidate(); // 触发OnPaint方法重绘窗口
             }
         }
 
@@ -58,7 +58,23 @@ namespace ScreenShot
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
-        
-        
+
+        /// <summary>
+        /// 将选定的区域绘制到屏幕上
+        /// </summary>
+        /// <param name="e"></param>
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            using (var brush = new SolidBrush(Color.FromArgb(128, Color.Gray)))
+            {
+                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+            }
+            if(_selectedRectangle.Width > 0 && _selectedRectangle.Height > 0)
+            {
+                e.Graphics.DrawImage(_backgroundBitmap, _selectedRectangle, _selectedRectangle, GraphicsUnit.Pixel);
+            }
+        }
+
     }
 }

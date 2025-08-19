@@ -30,6 +30,9 @@
         {
             GetScreenShotBtn = new Button();
             GetScreenShotPlusButton = new Button();
+            CurPictureBox = new PictureBox();
+            label1 = new Label();
+            ((System.ComponentModel.ISupportInitialize)CurPictureBox).BeginInit();
             SuspendLayout();
             // 
             // GetScreenShotBtn
@@ -52,21 +55,44 @@
             GetScreenShotPlusButton.UseVisualStyleBackColor = true;
             GetScreenShotPlusButton.Click += GetScreenShotPlusButton_Click;
             // 
+            // CurPictureBox
+            // 
+            CurPictureBox.Location = new Point(221, 51);
+            CurPictureBox.Name = "CurPictureBox";
+            CurPictureBox.Size = new Size(550, 371);
+            CurPictureBox.TabIndex = 2;
+            CurPictureBox.TabStop = false;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(221, 24);
+            label1.Name = "label1";
+            label1.Size = new Size(82, 24);
+            label1.TabIndex = 3;
+            label1.Text = "最新截图";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label1);
+            Controls.Add(CurPictureBox);
             Controls.Add(GetScreenShotPlusButton);
             Controls.Add(GetScreenShotBtn);
             Name = "Form1";
             Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)CurPictureBox).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Button GetScreenShotBtn;
         private Button GetScreenShotPlusButton;
+        private PictureBox CurPictureBox;
+        private Label label1;
     }
 }
