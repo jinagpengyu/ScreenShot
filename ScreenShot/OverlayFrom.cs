@@ -54,13 +54,13 @@ namespace ScreenShot
         {
             base.OnMouseUp(e);
             _endPoint = e.Location;
-            MessageBox.Show($"Mouse Down at: {_startPoint}\nMouse Up at: {_endPoint}");
+            //MessageBox.Show($"Mouse Down at: {_startPoint}\nMouse Up at: {_endPoint}");
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
 
         /// <summary>
-        /// 将选定的区域绘制到屏幕上
+        /// 将选定的区域绘制到屏幕上，选定区域外部为半透明灰色
         /// </summary>
         /// <param name="e"></param>
         protected override void OnPaint(PaintEventArgs e)
