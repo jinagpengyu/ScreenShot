@@ -32,7 +32,7 @@ namespace ScreenShot
             this.Text = "快截图";
             this.GetScreenShotBtn.Enabled = false;
 
-            if(!RegisterHotKey(this.Handle, HOTKEY_ID, MOD_CONTROL | MOD_ALT, VK_E))
+            if (!RegisterHotKey(this.Handle, HOTKEY_ID, MOD_CONTROL | MOD_ALT, VK_E))
             {
                 MessageBox.Show("注册热键失败，请检查权限或其他应用是否占用该热键。");
             }
@@ -74,7 +74,7 @@ namespace ScreenShot
                     {
                         Thread.Sleep(259); // 确保对话框关闭后再进行截图
                         var selectedRegion = overlayForm.SelectedRectangle;
-                        using(var copyBitmap = _pictureService.GetScreenShot(selectedRegion))
+                        using (var copyBitmap = _pictureService.GetScreenShot(selectedRegion))
                         {
                             if (copyBitmap == null)
                             {
@@ -96,6 +96,12 @@ namespace ScreenShot
         {
             UnregisterHotKey(this.Handle, HOTKEY_ID);
             base.OnFormClosing(e);
+        }
+
+        private void SettingBtn_Click(object sender, EventArgs e)
+        {
+            var settingForm = new SettingForm();
+            settingForm.ShowDialog();
         }
     }
 }
