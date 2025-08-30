@@ -84,7 +84,7 @@ namespace ScreenShot
                             Clipboard.SetImage(copyBitmap);
                             this.CurPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
                             this.CurPictureBox.Image = new Bitmap(copyBitmap);
-                            MessageBox.Show("截图已经放入到了剪贴板中，可以直接复制到任何地方");
+                            MessageBox.Show("截图成功，已存入剪贴板");
                         }
                     }
                 }
